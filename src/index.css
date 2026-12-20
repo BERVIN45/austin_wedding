@@ -49,8 +49,8 @@ h2 em { font-family:'Great Vibes',cursive; color:#a68b56; font-weight:400; }
 .frame-name { position:absolute; bottom:58px; z-index:4; display:flex; flex-direction:column; width:120px; text-align:center; }
 .frame-name.left { left:-9%; }
 .frame-name.right { right:-9%; }
-.frame-name span { font-family:'Great Vibes',cursive; font-size:1.75rem; color:white; text-shadow:0 2px 12px rgba(70,65,48,.55); }
-.frame-name small { color:white; font-size:.48rem; letter-spacing:.18em; text-shadow:0 2px 8px rgba(70,65,48,.65); }
+.frame-name span { display:inline-block; padding:5px 10px; border-radius:999px; background:rgba(71,68,52,.38); font-family:'Great Vibes',cursive; font-size:1.75rem; line-height:1.1; color:#fffdf8; text-shadow:0 2px 5px rgba(35,32,22,.95),0 0 14px rgba(35,32,22,.7); backdrop-filter:blur(3px); }
+.frame-name small { display:none; }
 .hero-monogram { display:flex; align-items:center; justify-content:center; gap:12px; font-family:'Cormorant Garamond',serif; font-size:1.4rem; }
 .hero-monogram i { font-family:'Great Vibes',cursive; color:var(--gold); }
 
@@ -139,7 +139,7 @@ h2 em { font-family:'Great Vibes',cursive; color:#a68b56; font-weight:400; }
   .hero { min-height:680px; }
   .couple-frame { width:82vw; }
   .frame-name { bottom:48px; width:100px; }
-  .frame-name span { font-size:1.45rem; }
+  .frame-name span { font-size:1.75rem; }
   .event-card { grid-template-columns:1fr; }
   .event-art { min-height:130px; border-right:0; border-bottom:1px solid rgba(182,154,97,.35); }
   .art-icon { width:68px; height:68px; }

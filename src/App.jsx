@@ -161,8 +161,8 @@ function App() {
                 <p>YOUR BEAUTIFUL MOMENT</p>
               </div>
             </div>
-            <div className="frame-name left"><span>Austin</span><small>DHAS</small></div>
-            <div className="frame-name right"><span>Abisha</span><small>THE BRIDE</small></div>
+            <div className="frame-name left"><span>Austin</span></div>
+            <div className="frame-name right"><span>Abisha</span></div>
           </div>
 
           <div className="hero-monogram"><span>A</span><i>&</i><span>A</span></div>
