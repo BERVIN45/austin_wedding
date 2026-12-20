@@ -62,8 +62,9 @@ h2 em { font-family:'Great Vibes',cursive; color:#a68b56; font-weight:400; }
 
 .events { background:linear-gradient(180deg,#f6f1e5,#fbf8f1); }
 .events h2 { margin-bottom:38px; }
-.event-grid { width:min(1050px,100%); margin:auto; display:grid; gap:18px; grid-template-columns:repeat(2,1fr); }
-.event-card { position:relative; display:grid; grid-template-columns:32% 68%; min-height:270px; overflow:hidden; border:1px solid rgba(182,154,97,.75); background:#fffdf8; box-shadow:0 16px 40px rgba(96,91,68,.07); }
+.event-grid { width:min(720px,100%); margin:auto; display:grid; grid-template-columns:1fr; gap:22px; }
+.event-card { position:relative; display:grid; grid-template-columns:32% 68%; min-height:270px; overflow:hidden; border:1px solid rgba(182,154,97,.75); background:#fffdf8; box-shadow:0 16px 40px rgba(96,91,68,.07); animation:eventReveal .8s ease both; }
+.event-card:nth-child(2) { animation-delay:.35s; }
 .event-art { position:relative; display:grid; place-items:center; border-right:1px solid rgba(182,154,97,.35); background:radial-gradient(circle,#fff,#f2eddf); }
 .art-icon { width:82px; height:82px; display:grid; place-items:center; border:1px solid rgba(182,154,97,.55); border-radius:50%; color:var(--gold); }
 .event-body { padding:28px 20px; text-align:center; }
@@ -117,6 +118,7 @@ h2 em { font-family:'Great Vibes',cursive; color:#a68b56; font-weight:400; }
 
 @keyframes openingFade { from{opacity:0;transform:translateY(12px)} to{opacity:1;transform:none} }
 @keyframes bounce { 0%,100%{transform:translateY(-2px)} 50%{transform:translateY(3px)} }
+@keyframes eventReveal { from{opacity:0;transform:translateY(28px)} to{opacity:1;transform:translateY(0)} }
 
 @media (min-width:760px) {
   .section-pad { padding:110px 40px; }
@@ -125,7 +127,7 @@ h2 em { font-family:'Great Vibes',cursive; color:#a68b56; font-weight:400; }
   .couple-frame { width:520px; }
   .frame-name.left { left:-16%; }.frame-name.right { right:-16%; }
   .frame-name span { font-size:2.35rem; }
-  .event-grid { grid-template-columns:repeat(2,1fr); }
+  .event-grid { grid-template-columns:1fr; }
   .event-card { grid-template-columns:36% 64%; min-height:300px; }
   .floral-corner { width:190px; height:190px; transform:scale(.9); }
   .floral-corner.tr { transform:scale(-.9,.9); }.floral-corner.bl { transform:scale(.9,-.9); }.floral-corner.br { transform:scale(-.9); }
