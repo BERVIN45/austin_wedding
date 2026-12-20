@@ -198,7 +198,7 @@ function App() {
             <p className="eyebrow">JOIN US AT</p>
             <h2>CSI Ringeltaube<br /><em>Community Hall</em></h2>
             <p className="venue-address">Ananthanadarkudy</p>
-            <a className="directions-button" href="https://www.google.com/maps/search/?api=1&query=CSI+Ringeltaube+Community+Hall+Ananthanadarkudy" target="_blank" rel="noreferrer">
+            <a className="directions-button" href="https://maps.app.goo.gl/8RQp2FR5wV9PmMvD7" target="_blank" rel="noreferrer">
               <Navigation size={16} /> Get Directions
             </a>
           </div>
