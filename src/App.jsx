@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { CalendarDays, ChevronDown, Clock3, Cross, Heart, MapPin, Music2, Navigation, Volume2, VolumeX } from 'lucide-react'
+import { CalendarDays, ChevronDown, Clock3, Cross, Heart, MapPin, Music2, Navigation, UtensilsCrossed, Volume2, VolumeX } from 'lucide-react'
 
 const CrossMark = ({ className = '' }) => (
   <div className={`cross-mark ${className}`} aria-label="Christian cross"><Cross size={18} strokeWidth={1.35} /></div>
@@ -89,8 +89,12 @@ function EventCard({ kind, title, label, time, icon }) {
         <div className="event-rule"><span /><Heart size={12} fill="currentColor" /><span /></div>
         <p className="event-date"><CalendarDays size={17} /> Monday, 28th December 2026</p>
         <p className="event-time"><Clock3 size={17} /> Time: {time}</p>
-        <p className="venue-label">VENUE</p>
-        <p className="venue-name">CSI Ringeltaube Community Hall,<br />Ananthanadarkudy.</p>
+        {kind === 'celebration' && (
+          <div className="dining-event">
+            <p className="dining-label">DINING</p>
+            <p className="event-time"><UtensilsCrossed size={17} /> At CSI Ringeltaube Community Hall</p>
+          </div>
+        )}
       </div>
     </article>
   )
@@ -101,35 +105,43 @@ function App() {
   const [musicOn, setMusicOn] = useState(false)
   const audioRef = useRef(null)
 
-  const toggleMusic = () => {
-    if (!audioRef.current) {
-      const context = new (window.AudioContext || window.webkitAudioContext)()
-      const master = context.createGain(); master.gain.value = 0.018
-      const nodes = [196, 246.94, 293.66].map((frequency) => {
-        const osc = context.createOscillator(); const gain = context.createGain()
-        osc.type = 'sine'; osc.frequency.value = frequency; gain.gain.value = 0.18
-        osc.connect(gain); gain.connect(master); osc.start()
-        return { osc, gain }
-      })
-      master.connect(context.destination)
-      audioRef.current = { context, master, nodes }
+  const playMusic = async () => {
+    if (!audioRef.current) return
+
+    try {
+      await audioRef.current.play()
       setMusicOn(true)
-    } else if (musicOn) {
-      audioRef.current.master.gain.setTargetAtTime(0, audioRef.current.context.currentTime, 0.08)
+    } catch {
       setMusicOn(false)
-    } else {
-      audioRef.current.master.gain.setTargetAtTime(0.018, audioRef.current.context.currentTime, 0.08)
-      setMusicOn(true)
     }
   }
 
+  const toggleMusic = () => {
+    if (!audioRef.current) return
+
+    if (audioRef.current.paused) {
+      playMusic()
+    } else {
+      audioRef.current.pause()
+      setMusicOn(false)
+    }
+  }
+
+  useEffect(() => {
+    // Browsers may block autoplay until a user gesture.
+    // The first click on "Open Wedding Invitation" will start it reliably.
+    playMusic()
+  }, [])
+
   const openInvitation = () => {
+    playMusic()
     setOpened(true)
     setTimeout(() => document.getElementById('main-content')?.scrollIntoView({ behavior: 'smooth' }), 700)
   }
 
   return (
     <main>
+      <audio ref={audioRef} src="/music.wav" preload="auto" loop />
       {!opened && <Opening onOpen={openInvitation} musicOn={musicOn} toggleMusic={toggleMusic} />}
       <div id="main-content" className={opened ? 'main-content opened' : 'main-content'}>
         <button className="music-control main-music" onClick={toggleMusic} aria-label={musicOn ? 'Mute music' : 'Play music'}>
